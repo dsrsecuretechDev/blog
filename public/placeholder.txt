@@ -1,0 +1,1 @@
+Placeholder text to ensure the public assets directory is created and copied by Docker.

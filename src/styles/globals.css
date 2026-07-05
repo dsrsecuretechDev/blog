@@ -1,0 +1,148 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 20% 98%;
+    --foreground: 220 25% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 25% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 25% 10%;
+
+    --primary: 263 70% 50%;
+    --primary-foreground: 210 20% 98%;
+
+    --secondary: 215 15% 90%;
+    --secondary-foreground: 220 25% 10%;
+
+    --muted: 215 15% 95%;
+    --muted-foreground: 215 16% 47%;
+
+    --accent: 263 70% 95%;
+    --accent-foreground: 263 70% 50%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 20% 98%;
+
+    --border: 214 15% 88%;
+    --input: 214 15% 88%;
+    --ring: 263 70% 50%;
+
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    --background: 224 25% 8%;
+    --foreground: 210 20% 98%;
+
+    --card: 224 20% 12%;
+    --card-foreground: 210 20% 98%;
+
+    --popover: 224 20% 12%;
+    --popover-foreground: 210 20% 98%;
+
+    --primary: 263 80% 65%;
+    --primary-foreground: 224 25% 8%;
+
+    --secondary: 215 15% 16%;
+    --secondary-foreground: 210 20% 98%;
+
+    --muted: 215 15% 15%;
+    --muted-foreground: 215 15% 65%;
+
+    --accent: 263 80% 15%;
+    --accent-foreground: 263 80% 65%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 20% 98%;
+
+    --border: 215 15% 22%;
+    --input: 215 15% 22%;
+    --ring: 263 80% 65%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground transition-colors duration-300 font-sans antialiased;
+  }
+}
+
+/* Premium micro-interactions and scroll styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-muted-foreground/20 rounded-full hover:bg-muted-foreground/45 transition-colors;
+}
+
+/* Glassmorphism glass effect utilities */
+.glass {
+  @apply bg-card/65 backdrop-blur-md border border-border/40;
+}
+
+.glass-dark {
+  @apply bg-card/45 backdrop-blur-md border border-border/25;
+}
+
+/* Editor style hooks */
+.prose-editor {
+  outline: none;
+  min-height: 350px;
+}
+.prose-editor h1 {
+  @apply text-3xl font-extrabold tracking-tight mt-7 mb-4 text-foreground;
+}
+.prose-editor h2 {
+  @apply text-2xl font-bold tracking-tight mt-6 mb-3 text-foreground;
+}
+.prose-editor h3 {
+  @apply text-xl font-semibold tracking-tight mt-5 mb-2 text-foreground;
+}
+.prose-editor p {
+  @apply text-base leading-relaxed mb-4 text-foreground/90;
+}
+.prose-editor ul {
+  @apply list-disc list-inside mb-4 pl-4 space-y-1 text-foreground/90;
+}
+.prose-editor li {
+  @apply text-base leading-relaxed;
+}
+.prose-editor pre {
+  @apply p-4 rounded-lg font-mono text-sm overflow-x-auto my-4 bg-transparent border-0;
+}
+.prose-editor code {
+  @apply bg-secondary/60 px-1.5 py-0.5 rounded font-mono text-xs text-primary font-semibold border border-border/40;
+}
+.prose-editor pre code {
+  @apply bg-transparent px-0 py-0 rounded-none border-none text-foreground font-medium block;
+}
+.prose-editor blockquote {
+  @apply border-l-4 border-primary pl-4 italic my-6 text-muted-foreground text-base leading-relaxed bg-secondary/15 py-2 pr-4 rounded-r-lg;
+}
+.prose-editor a {
+  @apply text-primary hover:underline font-semibold transition-all;
+}
+.prose-editor figure {
+  @apply my-6 block text-center space-y-2;
+}
+.prose-editor img {
+  @apply rounded-xl w-full object-cover shadow-md border border-border/40 max-h-[500px];
+}
+.prose-editor figcaption {
+  @apply text-xs text-muted-foreground mt-2 font-medium italic;
+}
+
